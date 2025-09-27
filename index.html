@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blacksite hacks-list</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --neon: red;
+      --dark: #000;
+      --glow: 0 0 5px red, 0 0 10px #0f0, 0 0 20px blue;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--dark);
+      color: var(--neon);
+      font-family: "Fira Code", monospace;
+      height: 100vh;
+      overflow: hidden;
+    }
+    canvas#matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(transparent 900%, rgba(0, 0, 0, 0.9) 100%);
+      z-index: -1;
+    }
+    main, #content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      text-align: center;
+      padding: 1rem;
+    }
+    h1.glitch, h2.glitch {  
+      font-family: "Orbitron", sans-serif;  
+      font-weight: 700;  
+      font-size: clamp(3rem, 8vw, 8rem);  
+      position: relative;  
+      text-transform: uppercase;  
+      animation: glitch 2s infinite;  
+    }  
+    h2.glitch {
+      font-size: clamp(2rem, 6vw, 6rem);
+      margin-bottom: 1rem;
+    }
+    h1.glitch:before,  
+h.glitch:after,  
+h.glitch:before,  
+h2.glitch:after {  
+  content: attr(data-text);  
+  position: absolute;  
+  left: 0;  
+  top: 0;  
+  width: 100%;  
+  height: 100%;  
+}  
+    h1.glitch:before,  
+h2.glitch:before {  
+  left: 2px;  
+  text-shadow: -2px 0 blue;  
+  clip-path: polygon(0 2%, 100% 0, 100% 170%, 0 20%);  
+  animation: glitchTop 3s infinite;  
+}  
+    h1.glitch:after,  
+h2.glitch:after {  
+  left: -2px;  
+  text-shadow: -2px 0 blue;  
+  clip-path: polygon(0 80%, 100% 82%, 100% 100%, 0 98%);  
+  animation: glitchBot 1.5s infinite;  
+}  
+   @keyframes glitch {  
+  2%, 64% { transform: translate(0, 0);} 4% {transform: translate(2px, -2px);} 6% {transform: translate(-2px, 2px);} 8%, 30%, 98% {transform: translate(0, 0);} }  
+@keyframes glitchTop {0%{transform: translate(0, 0);}50%{transform: translate(-5px, -10px);}100%{transform: translate(0, 0);} }  
+@keyframes glitchBot {0%{transform: translate(0, 0);}50%{transform: translate(5px, 10px);}100%{transform: translate(0, 0);} }  
+    .tagline {
+      margin-top: 1rem;
+      font-size: clamp(1rem, 2.5vw, 20rem);
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid var(--neon);
+      animation: typing 6s steps(400, end) infinite, blink 0.75s step-end infinite alternate;
+    }
+    @keyframes typing {0%{width:0;}50%{width:100%;}100%{width:0;}}
+    keyframes blink {from{border-color:transparent;}to{border-color:var(--neon);}}#loginBox {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 260px;
+}
+#loginBox input {
+  background: black;
+  border: 10px solid var(--neon);
+  color: var(--neon);
+  font-family: "Fira Code", monospace;
+  padding: 0.8rem;
+  text-align: center;
+}
+#loginBox input:focus {
+  box-shadow: var(--glow);
+  outline: none;
+}
+#loginBtn {
+  padding: 0.5rem;
+  font-family: "Orbitron", sans-serif;
+  font-size: 1rem;
+  font-weight: 0;
+  background: transparent;
+  border: 5px solid var;
+  color: blue;
+  cursor: pointer;
+}
+#loginBtn:hover {
+  background: var(--neon);
+  color: black;
+}
+footer {
+  color: yellow;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.3rem;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 5px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+}
+a {color: var(--neon);text-decoration: none;}
+a:hover {text-decoration: underline;text-shadow: var(--glow);}
+
+#content {display:none;overflow-y:auto;height:100vh;padding-top:5vh;}
+.hacks-list {list-style:none;text-align:left;max-width:600px;width:90%;}
+.hacks-list li {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: rgba(0, 255, 0, 0.08);
+  border: 2px solid var(--neon);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+  transition: 0.3s;
+}
+.hacks-list li:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+}
+.hacks-list strong {text-shadow: var(--glow);}
+
+  </style>
+</head>
+<body>
+  
+  <canvas id="matrix"></canvas>
+  <div class="overlay"></div>  <main id="lockScreen">
+    <h1 class="glitch" data-text="BLACKSITE BY TEAM ASTRA">BLACKSITE BY TEAM ASTRA</h1>
+    <div class="tagline" id="tagline"></div>
+    <div id="loginBox">
+      <input type="text" id="username" placeholder="Username" autocomplete="off" />
+      <input type="password" id="password" placeholder="Password" />
+      <button id="loginBtn">ACCESS WEB</button>
+    </div>
+  </main>  <div id="content">
+    <h2 class="glitch" data-text="hacks-list And use">WELCOME-Team Astra Hacks</h2>
+    <ul class="hacks-list">
+      <li><strong>ZeroTrace VPN Injector</strong>  Price—$10/month — Spoofs TCP fingerprint & masks geo‑location.</li>
+      <li>Whatsaapp Spoofing</li><strong>Spoofing</strong>
+      <li><strong>Phantom Keylogger</strong> — $90 / seat — Invisible keystroke capture, auto‑exfiltrates logs.</li>
+      <li><strong>Drone‑DDoS Swarm</strong> — $300 / day — Coordinates 1 000+ mirrors to overwhelm targets.</li>
+      <li><strong>DeepSpoof AI Voice</strong> — $200 / licence — Real‑time voice cloning for social engineering.</li>
+    </ul>
+  </div>  <footer>
+   HACKING BY TEAM ASTRA<a href="https://whatsapp.com/channel/0029VbAjiLb4inosATNJMc2U">+923283545270</a>
+  </footer>  <script>
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    let width, height;
+    const columns = [];
+    const fontSize = 1;
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const cols = Math.floor(width / fontSize);
+      columns.length = cols;
+      for (let i = 0; i < cols; i++) {
+        columns[i] = Math.random() * height;
+      }
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    const chars = "Astra\u2588\u2591\u2592\u2593\u25100";
+    function draw() {
+      ctx.fillStyle = "rgba(0,0,0,0.05)";
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = "#0f0";
+      ctx.font = fontSize + "px monospace";
+      for (let i = 0; i < columns.length; i++) {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(char, i * fontSize, columns[i]);
+        if (columns[i] > height && Math.random() > 0.975) {
+          columns[i] = 0;
+        }
+        columns[i] += fontSize;
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    const phrases = [
+      "WEB DEV BY ASTRA HACKER...",
+      "CONTACT WITH US +923283545270...",
+      "ALL HACKS AVAILBLE IN CHEAP PRICE...",
+      "WELCOME,IN TEAM ASTRA HACKING ZONE"
+    ];
+    let phraseIndex = 0;
+    const tagline = document.getElementById("tagline");
+    function cycle() {
+      tagline.textContent = phrases[phraseIndex];
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+    }
+    cycle();
+    setInterval(cycle, 6000);
+
+    const CREDS = { u: "astra", p: "team astra" };
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      if (user === CREDS.u && pass === CREDS.p) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("content").style.display = "flex";
+      } else {
+        alert("ACCESS DENIED");
+      }
+    });
+  </script></body>
+</html>
